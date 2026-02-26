@@ -1,0 +1,195 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<div class="dashboard-header animate-on-load">
+    <h1 style="font-family: 'Playfair Display', serif; color: var(--text-dark);"><i class="fa-solid fa-utensils" style="margin-right: 15px; color: var(--gold);"></i>Bhojan Shala: {{ vendor.business_name }}</h1>
+    <p style="color: #666;">Grace the tables of families with your authentic heritage. Manage your culinary artistry and royal menus here.</p>
+</div>
+
+<div class="dashboard-grid">
+    <div class="sidebar">
+        <div class="card" style="border-top-color: var(--gold); position: relative; overflow: hidden;">
+            <div class="mandala-decoration" style="opacity: 0.1;"></div>
+            <h2 style="color: var(--gold); border-bottom: 2px dashed rgba(212, 175, 55, 0.3);">Vendor Profile</h2>
+            <div style="margin-top: 15px;">
+                <p><strong>Business:</strong> {{ vendor.business_name }}</p>
+                <p><strong>City:</strong> {{ vendor.city }}</p>
+                <p><strong>Price per Plate:</strong> <span style="color: var(--secondary-color); font-weight: 700;">₹{{ vendor.price_per_plate }}</span></p>
+                <p><strong>Current Rating:</strong> ⭐ {{ vendor.rating }} / 5.0</p>
+            </div>
+            <button class="btn btn-outline" style="width: 100%; margin-top: 15px; font-size: 0.9rem;">Edit Profile</button>
+        </div>
+        
+        <div class="card" style="margin-top: 20px; position: relative; overflow: hidden;">
+            <div class="mandala-decoration" style="opacity: 0.05;"></div>
+            <h2>Recent Payments</h2>
+            {% if payments %}
+            <table style="font-size: 0.9em;">
+                <thead><tr><th>Order</th><th>Status</th><th>Date</th></tr></thead>
+                <tbody>
+                    {% for p in payments %}
+                    <tr>
+                        <td>#{{ p.order.id }}</td>
+                        <td>{{ p.payment_status }}</td>
+                        <td>{{ p.payment_date|date:"M d" }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <p>No payments found.</p>
+            {% endif %}
+        </div>
+    </div>
+    
+    <div class="main-panel">
+        <div class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h2 style="margin:0; border:none; padding:0;">Manage Orders</h2>
+                <form method="get" style="display: flex; gap: 10px;">
+                    <select name="status" style="padding: 8px; border-radius: 4px; border: 1px solid #ccc;">
+                        <option value="">All Statuses</option>
+                        <option value="Pending" {% if request.GET.status == 'Pending' %}selected{% endif %}>Pending</option>
+                        <option value="Confirmed" {% if request.GET.status == 'Confirmed' %}selected{% endif %}>Confirmed</option>
+                        <option value="Completed" {% if request.GET.status == 'Completed' %}selected{% endif %}>Completed</option>
+                        <option value="Cancelled" {% if request.GET.status == 'Cancelled' %}selected{% endif %}>Cancelled</option>
+                    </select>
+                    <button type="submit" class="btn btn-primary" style="padding: 8px 15px;">Filter</button>
+                </form>
+            </div>
+            {% if orders %}
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Order #</th>
+                            <th>Customer</th>
+                            <th>Date & Location</th>
+                            <th>Guests</th>
+                            <th>Current Status</th>
+                            <th>Update Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for order in orders %}
+                        <tr>
+                            <td>#{{ order.id }}</td>
+                            <td>{{ order.customer.username }}</td>
+                            <td>{{ order.event_date|date:"M d, Y" }}<br><small>{{ order.event_location }}</small></td>
+                            <td>{{ order.number_of_guests }}</td>
+                            <td><span class="status-badge status-{{ order.status }}">{{ order.status }}</span></td>
+                            <td>
+                                <form method="post" style="display: flex; gap: 5px;">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="order_id" value="{{ order.id }}">
+                                    <select name="status" style="padding: 5px; border-radius: 4px; border: 1px solid #ccc;">
+                                        <option value="Pending" {% if order.status == 'Pending' %}selected{% endif %}>Pending</option>
+                                        <option value="Confirmed" {% if order.status == 'Confirmed' %}selected{% endif %}>Confirmed</option>
+                                        <option value="Completed" {% if order.status == 'Completed' %}selected{% endif %}>Completed</option>
+                                        <option value="Cancelled" {% if order.status == 'Cancelled' %}selected{% endif %}>Cancelled</option>
+                                    </select>
+                                    <button type="submit" class="btn btn-primary" style="padding: 5px 10px;">Save</button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <p>You have no orders at the moment. Marketing is key!</p>
+            {% endif %}
+        <div class="card" style="margin-top: 30px; border-top-color: var(--secondary-color); position: relative; overflow: hidden;">
+            <div class="mandala-decoration" style="opacity: 0.03;"></div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h2 style="margin:0; border:none; padding:0; color: var(--secondary-color);">Manage Menu</h2>
+                <button class="btn btn-primary" onclick="openAddModal()">+ Add New Creation</button>
+            </div>
+            <div class="menu-editor-grid" style="display: grid; gap: 15px;">
+                <div class="menu-item-row" style="display: flex; justify-content: space-between; align-items: center; padding: 15px; border: 1px solid #eee; border-radius: 8px;">
+                    <div>
+                        <span style="font-weight: 700; color: var(--text-dark);">Paneer Tikka Masala</span>
+                        <span class="chef-special-badge">Special</span>
+                        <p style="font-size: 0.8rem; color: #666; margin: 0;">Category: Starters | Price: Included in Plate</p>
+                    </div>
+                    <div style="display: flex; gap: 10px;">
+                        <button class="btn btn-outline" style="padding: 5px 10px; font-size: 0.8rem;">Edit</button>
+                        <button class="btn btn-outline" style="padding: 5px 10px; font-size: 0.8rem; border-color: #c0392b; color: #c0392b;">Delete</button>
+                    </div>
+                </div>
+                <div class="menu-item-row" style="display: flex; justify-content: space-between; align-items: center; padding: 15px; border: 1px solid #eee; border-radius: 8px;">
+                    <div>
+                        <span style="font-weight: 700; color: var(--text-dark);">Dal Makhani</span>
+                        <p style="font-size: 0.8rem; color: #666; margin: 0;">Category: Main Course | Price: Included in Plate</p>
+                    </div>
+                    <div style="display: flex; gap: 10px;">
+                        <button class="btn btn-outline" style="padding: 5px 10px; font-size: 0.8rem;">Edit</button>
+                        <button class="btn btn-outline" style="padding: 5px 10px; font-size: 0.8rem; border-color: #c0392b; color: #c0392b;">Delete</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Add Menu Item Modal -->
+<div class="menu-overlay" id="addItemOverlay" onclick="closeAddModal()"></div>
+<div class="menu-panel" id="addItemModal" style="max-width: 450px;">
+    <span class="close-menu" onclick="closeAddModal()">×</span>
+    <h2 style="font-family: 'Playfair Display', serif; color: var(--text-dark); margin-bottom: 20px;">Add New Creation ✨</h2>
+    
+    <div class="form-group">
+        <label>Dish Name</label>
+        <input type="text" placeholder="e.g., Paneer Jalfrezi">
+    </div>
+    
+    <div class="form-group">
+        <label>Category</label>
+        <select>
+            <option>Starters</option>
+            <option>Main Course</option>
+            <option>Desserts</option>
+            <option>Beverages</option>
+        </select>
+    </div>
+    
+    <div class="form-group">
+        <label>Price Type</label>
+        <select>
+            <option>Included in Base Plate</option>
+            <option>Premium Add-on</option>
+            <option>Seasonal Special</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>Description</label>
+        <textarea rows="3" placeholder="Describe the flavors and heritage..."></textarea>
+    </div>
+
+    <div class="form-group">
+        <label>Upload Image</label>
+        <div style="border: 2px dashed #ddd; padding: 20px; text-align: center; border-radius: 8px; color: #7f8c8d; cursor: pointer;">
+            📸 Click to upload image
+        </div>
+    </div>
+
+    <button class="btn btn-primary" style="width: 100%; margin-top: 10px;" onclick="saveItem()">Save to Royal Menu</button>
+</div>
+
+<script>
+    function openAddModal() {
+        document.getElementById('addItemModal').classList.add('active');
+        document.getElementById('addItemOverlay').classList.add('active');
+    }
+    function closeAddModal() {
+        document.getElementById('addItemModal').classList.remove('active');
+        document.getElementById('addItemOverlay').classList.remove('active');
+    }
+    function saveItem() {
+        alert("Success! Your new culinary masterpiece has been added to provide joy to your customers. ✨");
+        closeAddModal();
+    }
+</script>
+
+{% endblock %}

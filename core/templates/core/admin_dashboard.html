@@ -1,0 +1,155 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<div class="dashboard-header animate-on-load">
+    <h1 style="font-family: 'Playfair Display', serif; color: var(--text-dark);"><i class="fa-solid fa-crown" style="margin-right: 15px; color: var(--gold);"></i>Admin Rajat</h1>
+    <p style="color: #666;">Overseeing the Parampara Ecosystem: Royal Analytics & Platform Management</p>
+</div>
+
+<!-- Analytics Overview Row -->
+<div class="analytics-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-bottom: 40px;">
+    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;">
+        <div class="card" style="border-top-color: var(--primary-color); margin-bottom: 0; position: relative; overflow: hidden;">
+            <div class="mandala-decoration" style="opacity: 0.05;"></div>
+            <p style="text-transform: uppercase; font-size: 0.8rem; letter-spacing: 1px; color: #7f8c8d;"><i class="fa-solid fa-indian-rupee-sign" style="margin-right: 8px;"></i>Total Platform Revenue</p>
+            <h2 style="font-size: 2.2rem; color: var(--text-dark); margin: 10px 0;">₹18,45,000</h2>
+            <p style="color: #27ae60; font-size: 0.9rem;">↑ 12% from last month</p>
+        </div>
+        <div class="card" style="border-top-color: var(--secondary-color); margin-bottom: 0; position: relative; overflow: hidden;">
+            <div class="mandala-decoration" style="opacity: 0.05;"></div>
+            <p style="text-transform: uppercase; font-size: 0.8rem; letter-spacing: 1px; color: #7f8c8d;"><i class="fa-solid fa-calendar-check" style="margin-right: 8px;"></i>Active Utsav Orders</p>
+            <h2 style="font-size: 2.2rem; color: var(--secondary-color); margin: 10px 0;">{{ orders.count }}</h2>
+            <p style="color: #666; font-size: 0.9rem;">Currently in progress</p>
+        </div>
+    </div>
+    
+    <div class="card" style="margin-bottom: 0; border-top-color: var(--gold); position: relative; overflow: hidden;">
+        <div class="mandala-decoration" style="opacity: 0.05;"></div>
+        <p style="text-transform: uppercase; font-size: 0.8rem; letter-spacing: 1px; color: #7f8c8d; margin-bottom: 20px;"><i class="fa-solid fa-chart-line" style="margin-right: 8px;"></i>Monthly Bookings Trend</p>
+        <div class="chart-container" style="display: flex; align-items: flex-end; gap: 15px; height: 120px; padding-bottom: 5px; border-bottom: 1px solid #eee;">
+            <div style="flex: 1; background: #eee; height: 40%; border-radius: 3px 3px 0 0;" title="Oct: 120"></div>
+            <div style="flex: 1; background: #eee; height: 60%; border-radius: 3px 3px 0 0;" title="Nov: 180"></div>
+            <div style="flex: 1; background: var(--primary-color); height: 85%; border-radius: 3px 3px 0 0;" title="Dec: 250"></div>
+            <div style="flex: 1; background: var(--secondary-color); height: 100%; border-radius: 3px 3px 0 0;" title="Jan: 310"></div>
+            <div style="flex: 1; background: var(--gold); height: 50%; border-radius: 3px 3px 0 0;" title="Feb: 150 (Ongoing)"></div>
+        </div>
+        <div style="display: flex; justify-content: space-between; font-size: 0.7rem; color: #999; margin-top: 5px;">
+            <span>Oct</span><span>Nov</span><span>Dec</span><span>Jan</span><span>Feb</span>
+        </div>
+    </div>
+</div>
+
+<div class="dashboard-grid" style="grid-template-columns: 1fr; gap: 30px;">
+    
+    <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <h2 style="margin:0; border:none; padding:0; font-family: 'Playfair Display', serif;"><i class="fa-solid fa-receipt" style="margin-right: 12px; color: var(--gold);"></i>Utsav Orders Overview</h2>
+            <form method="get" style="display: flex; gap: 10px;">
+                <select name="status" style="padding: 8px; border-radius: 4px; border: 1px solid #ccc;">
+                    <option value="">All Statuses</option>
+                    <option value="Pending" {% if request.GET.status == 'Pending' %}selected{% endif %}>Pending</option>
+                    <option value="Confirmed" {% if request.GET.status == 'Confirmed' %}selected{% endif %}>Confirmed</option>
+                    <option value="Completed" {% if request.GET.status == 'Completed' %}selected{% endif %}>Completed</option>
+                    <option value="Cancelled" {% if request.GET.status == 'Cancelled' %}selected{% endif %}>Cancelled</option>
+                </select>
+                <button type="submit" class="btn btn-outline" style="border-color: var(--primary-color); color: var(--primary-color); padding: 8px 15px;">Filter</button>
+            </form>
+        </div>
+        {% if orders %}
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Order #</th>
+                        <th>Customer</th>
+                        <th>Vendor</th>
+                        <th>Date & Location</th>
+                        <th>Status</th>
+                        <th>Total Price</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for order in orders %}
+                    <tr>
+                        <td>#{{ order.id }}</td>
+                        <td>{{ order.customer.username }}</td>
+                        <td>{{ order.caterer.business_name }}</td>
+                        <td>{{ order.event_date|date:"M d, Y" }} <br><small>{{ order.event_location }}</small></td>
+                        <td><span class="status-badge status-{{ order.status }}">{{ order.status }}</span></td>
+                        <td>₹{{ order.total_price|default:"TBD" }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p>No orders recorded.</p>
+        {% endif %}
+    </div>
+
+    <div class="card">
+        <h2>All Payments</h2>
+        {% if payments %}
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Transaction ID</th>
+                        <th>Order #</th>
+                        <th>Method</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for payment in payments %}
+                    <tr>
+                        <td>{{ payment.transaction_id|default:"N/A" }}</td>
+                        <td>#{{ payment.order.id }}</td>
+                        <td>{{ payment.payment_method }}</td>
+                        <td>{{ payment.payment_status }}</td>
+                        <td>{{ payment.payment_date|date:"M d, Y, h:i a" }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p>No payments recorded.</p>
+        {% endif %}
+    </div>
+
+    <div class="card">
+        <h2>Registered Vendors</h2>
+        {% if vendors %}
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Business Name</th>
+                        <th>City</th>
+                        <th>Base Price</th>
+                        <th>Rating</th>
+                        <th>Associated User</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for vendor in vendors %}
+                    <tr>
+                        <td>{{ vendor.business_name }}</td>
+                        <td>{{ vendor.city }}</td>
+                        <td>₹{{ vendor.price_per_plate }}</td>
+                        <td>{{ vendor.rating }}</td>
+                        <td>{{ vendor.user.username }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p>No vendors registered.</p>
+        {% endif %}
+    </div>
+
+</div>
+{% endblock %}

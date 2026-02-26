@@ -1,0 +1,133 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+    .landing-hero {
+        text-align: center;
+        padding: 120px 20px;
+        background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1511795409834-ef04bbd61622?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+        border-radius: 20px;
+        margin-bottom: 50px;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        color: white;
+        border: 2px solid var(--gold);
+    }
+    .landing-hero h1 {
+        font-family: 'Playfair Display', serif;
+        font-size: 4.5rem;
+        color: var(--gold);
+        margin-bottom: 20px;
+        text-shadow: 3px 3px 6px rgba(0,0,0,0.7);
+        letter-spacing: 3px;
+    }
+    .landing-hero p {
+        font-family: 'Hind', sans-serif;
+        font-size: 1.6rem;
+        color: #fff;
+        margin-bottom: 30px;
+        font-weight: 500;
+        letter-spacing: 1px;
+        max-width: 800px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .hero-badges {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        margin-top: 20px;
+    }
+    .hero-badge {
+        padding: 8px 15px;
+        background: rgba(212, 175, 55, 0.2);
+        border: 1px solid var(--gold);
+        border-radius: 20px;
+        font-size: 0.9rem;
+        color: var(--gold);
+        backdrop-filter: blur(5px);
+    }
+    .options-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 35px;
+        padding: 20px 0;
+    }
+    .option-card {
+        background: var(--card-bg);
+        padding: 40px 30px;
+        border-radius: 16px;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+        transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        border-top: 5px solid var(--primary-color);
+        backdrop-filter: blur(10px);
+    }
+    .option-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+    }
+    .option-card h3 {
+        margin: 20px 0 15px;
+        color: var(--text-dark);
+        font-size: 1.5rem;
+    }
+    .option-card p {
+        color: #555;
+        margin-bottom: 30px;
+        min-height: 50px;
+        line-height: 1.6;
+    }
+    .icon {
+        font-size: 3.5rem;
+        margin-bottom: 10px;
+        transition: transform 0.3s;
+    }
+    .option-card:hover .icon {
+        transform: scale(1.1);
+    }
+    .btn-full {
+        width: 100%;
+        display: block;
+        padding: 14px;
+        text-align: center;
+    }
+</style>
+
+<div class="landing-hero animate-on-load">
+    <h1>RasoiCater</h1>
+    <p>Rooted in tradition, served with love. Savor the timeless heritage of Indian cuisine.</p>
+</div>
+
+<div class="options-grid animate-on-load" style="animation-delay: 0.2s;">
+    <div class="option-card" style="border-top-color: var(--status-confirmed); position: relative; overflow: hidden;">
+        <div class="mandala-decoration" style="opacity: 0.1; top: -15px; right: -15px;"></div>
+        <div class="icon" style="color: var(--secondary-color);"><i class="fa-solid fa-bowl-food"></i></div>
+        <h3>Host a Celebration</h3>
+        <p>Invite the finest flavors to your family gatherings, weddings, and sacred festivities.</p>
+        <div style="display: flex; gap: 10px;">
+            <a href="{% url 'login' %}" class="btn btn-primary btn-full" style="background-color: var(--status-confirmed);">Login</a>
+            <a href="{% url 'customer_register' %}" class="btn btn-outline btn-full" style="border-color: var(--status-confirmed); color: var(--status-confirmed);">Join as Guest</a>
+        </div>
+    </div>
+
+    <div class="option-card" style="border-top-color: var(--primary-color); position: relative; overflow: hidden;">
+        <div class="mandala-decoration" style="opacity: 0.1; top: -15px; right: -15px;"></div>
+        <div class="icon" style="color: var(--primary-color);"><i class="fa-solid fa-utensils"></i></div>
+        <h3>Master Chefs of Tradition</h3>
+        <p>Partner with us to bring your authentic culinary heritage to the hearts of families.</p>
+        <div style="display: flex; gap: 10px;">
+            <a href="{% url 'login' %}" class="btn btn-primary btn-full">Login</a>
+            <a href="{% url 'vendor_register' %}" class="btn btn-outline btn-full" style="border-color: var(--primary-color); color: var(--primary-color);">Become a Partner</a>
+        </div>
+    </div>
+
+    <div class="option-card" style="border-top-color: var(--text-dark); position: relative; overflow: hidden;">
+        <div class="mandala-decoration" style="opacity: 0.1; top: -15px; right: -15px;"></div>
+        <div class="icon" style="color: var(--text-dark);"><i class="fa-solid fa-crown"></i></div>
+        <h3>Sustainer of Culture</h3>
+        <p>Overseen by the Guardians of RasoiCater to ensure every plate reflects excellence.</p>
+        <a href="{% url 'login' %}" class="btn btn-primary btn-full" style="background-color: var(--text-dark);">Guardian Login</a>
+    </div>
+</div>
+{% endblock %}

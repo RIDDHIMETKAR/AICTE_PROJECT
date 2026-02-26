@@ -1,0 +1,1010 @@
+:root {
+    --primary-color: #FF9933;
+    /* Saffron */
+    --primary-hover: #e08328;
+    --secondary-color: #005F73;
+    /* Peacock Blue */
+    --bg-color: #FFF8E7;
+    /* Ivory/Cream */
+    --text-dark: #800000;
+    /* Deep Maroon */
+    --text-body: #333333;
+    /* Soft black for robust body text readability */
+    --text-light: #FFF8E7;
+    /* Ivory */
+    --card-bg: rgba(255, 255, 255, 0.95);
+    --status-pending: #D4AF37;
+    /* Gold */
+    --status-confirmed: #005F73;
+    /* Peacock Blue */
+    --status-completed: #27ae60;
+    --status-cancelled: #800000;
+    /* Deep Maroon */
+    --gold: #D4AF37;
+    --table-header: #fbf2db;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Hind', 'Mukta', sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.logo,
+th {
+    font-family: 'Playfair Display', 'Poppins', serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-body);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    /* Premium subtle pattern overlay */
+    background-image: linear-gradient(rgba(252, 251, 250, 0.9), rgba(252, 251, 250, 0.9)), url('https://www.transparenttextures.com/patterns/arabesque.png');
+    background-attachment: fixed;
+}
+
+/* Animations - Luxurious Royal Timing */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.98);
+        filter: blur(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+.animate-on-load {
+    animation: fadeIn 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+/* Navbar */
+.navbar {
+    background-color: var(--text-dark);
+    color: var(--text-light);
+    padding: 1.2rem 0;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    background-image: linear-gradient(135deg, var(--text-dark) 40%, #5a0000 100%);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 3px solid var(--gold);
+}
+
+/* Decorative Patterns & Elements */
+.paisley-bg {
+    background-image: url('https://www.transparenttextures.com/patterns/arabesque.png');
+    background-opacity: 0.1;
+}
+
+.mandala-decoration {
+    width: 60px;
+    height: 60px;
+    opacity: 0.15;
+    background-image: url('https://www.transparenttextures.com/patterns/mandala.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    position: absolute;
+    top: -10px;
+    right: -10px;
+}
+
+.temple-border {
+    border: 8px solid transparent;
+    border-image: url('https://www.transparenttextures.com/patterns/zig-zag.png') 30 round;
+    padding: 10px;
+}
+
+/* Elegant mandala-like pattern in the navbar background */
+.navbar::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.1) 0%, transparent 70%),
+        url('https://www.transparenttextures.com/patterns/arabesque.png');
+    opacity: 0.2;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    position: relative;
+    z-index: 1;
+}
+
+.logo {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--gold);
+    text-decoration: none;
+    letter-spacing: 2px;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.4);
+    transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Subtle classical Indian lotus icon */
+.logo::before {
+    content: '🪷';
+    font-size: 1.8rem;
+    filter: hue-rotate(340deg) saturate(1.5) brightness(1.2);
+    /* Adjust emoji to match gold/saffron tone closely */
+}
+
+.logo:hover {
+    transform: scale(1.02);
+    color: var(--text-light);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-links a:not(.btn) {
+    color: var(--text-light);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1.05rem;
+    position: relative;
+    padding-bottom: 5px;
+    transition: color 0.3s;
+}
+
+/* Smooth golden hover underline effect */
+.nav-links a:not(.btn)::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background-color: var(--gold);
+    transition: width 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.nav-links a:not(.btn):hover {
+    color: var(--gold);
+}
+
+.nav-links a:not(.btn):hover::after {
+    width: 100%;
+}
+
+.welcome-text {
+    color: #fff;
+    font-weight: 600;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+/* Buttons */
+.btn {
+    padding: 12px 24px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: all 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+    display: inline-block;
+    letter-spacing: 0.5px;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+    box-shadow: 0 4px 6px rgba(255, 153, 51, 0.3);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 12px 25px rgba(255, 153, 51, 0.4);
+}
+
+.btn-outline {
+    background-color: transparent;
+    border: 2px solid var(--text-light);
+    color: var(--text-light);
+}
+
+.btn-outline:hover {
+    background-color: var(--text-light);
+    color: var(--primary-color);
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Main Layout */
+.main-content {
+    flex: 1;
+    max-width: 1200px;
+    margin: 2rem auto;
+    width: 100%;
+    padding: 0 20px;
+}
+
+.card {
+    background-color: var(--card-bg);
+    border-radius: 40px 40px 12px 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+    padding: 30px;
+    margin-bottom: 2rem;
+    border: 1px solid rgba(128, 0, 0, 0.1);
+    border-top: 5px solid var(--gold);
+    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    backdrop-filter: blur(10px);
+    position: relative;
+    overflow: hidden;
+    background-image: radial-gradient(circle at 100% 0%, rgba(212, 175, 55, 0.03) 0%, transparent 25%),
+        radial-gradient(circle at 0% 100%, rgba(128, 0, 0, 0.03) 0%, transparent 25%);
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 100%;
+    background: linear-gradient(180deg, rgba(212, 175, 55, 0.05) 0%, transparent 100%);
+    pointer-events: none;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 60px rgba(128, 0, 0, 0.15);
+    border-color: rgba(212, 175, 55, 0.3);
+}
+
+.card h2 {
+    color: var(--primary-color);
+    margin-bottom: 1.5rem;
+    border-bottom: 2px dashed rgba(212, 175, 55, 0.5);
+    padding-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Tables */
+.table-responsive {
+    overflow-x: auto;
+    border-radius: 8px;
+}
+
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+th,
+td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #edf2f7;
+}
+
+th {
+    background-color: var(--table-header);
+    color: var(--text-dark);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+}
+
+tbody tr {
+    transition: background-color 0.2s;
+}
+
+tbody tr:hover {
+    background-color: #fcfdfd;
+}
+
+/* Badges */
+.status-badge {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.status-Pending {
+    background-color: var(--status-pending);
+    color: #333;
+}
+
+.status-Confirmed {
+    background-color: var(--status-confirmed);
+}
+
+.status-Completed {
+    background-color: var(--status-completed);
+}
+
+.status-Cancelled {
+    background-color: var(--status-cancelled);
+}
+
+/* Django Messages Framework */
+.messages-container {
+    max-width: 1200px;
+    margin: 10px auto 0;
+    padding: 0 20px;
+}
+
+.alert {
+    padding: 15px 20px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    font-weight: 500;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    animation: slideDown 0.4s ease-out forwards;
+}
+
+.alert-success {
+    background-color: #d4edda;
+    color: #155724;
+    border-left: 5px solid #28a745;
+}
+
+.alert-error {
+    background-color: #f8d7da;
+    color: #721c24;
+    border-left: 5px solid #dc3545;
+}
+
+.alert-warning {
+    background-color: #fff3cd;
+    color: #856404;
+    border-left: 5px solid #ffc107;
+}
+
+.alert-info {
+    background-color: #d1ecf1;
+    color: #0c5460;
+    border-left: 5px solid #17a2b8;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Forms */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #34495e;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 14px;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 1rem;
+    transition: border-color 0.3s, box-shadow 0.3s, background-color 0.3s;
+    background-color: #f8fafc;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--primary-color);
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(255, 153, 51, 0.2);
+    background-color: #ffffff;
+}
+
+/* Layouts */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 350px 1fr;
+    gap: 30px;
+}
+
+@media(max-width: 900px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Footer */
+.footer {
+    background-color: var(--text-dark);
+    color: var(--text-light);
+    text-align: center;
+    padding: 2.5rem 1rem;
+    border-top: 5px solid var(--gold);
+}
+
+/* Floating AI Chatbot - Modern Indian Aesthetic */
+#ai-chatbot {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    background: var(--secondary-color);
+    border-radius: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    z-index: 2000;
+    transition: all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    border: 2px solid var(--gold);
+}
+
+#ai-chatbot.active {
+    width: 350px;
+    height: 500px;
+    border-radius: 16px;
+    background: white;
+}
+
+.chatbot-header {
+    background: linear-gradient(135deg, var(--secondary-color), var(--text-dark));
+    color: var(--text-light);
+    padding: 15px 20px;
+    font-weight: 700;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    font-size: 1.1rem;
+    min-height: 60px;
+    flex-shrink: 0;
+}
+
+.chat-toggle-btn {
+    font-size: 1.8rem;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    color: var(--gold);
+}
+
+#ai-chatbot.active .chat-toggle-btn {
+    display: none;
+}
+
+#ai-chatbot:not(.active) .chatbot-header-text,
+#ai-chatbot:not(.active) #chat-toggle-icon,
+#ai-chatbot:not(.active) .chatbot-body,
+#ai-chatbot:not(.active) .chatbot-input {
+    display: none;
+}
+
+.chatbot-body {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    background: var(--bg-color);
+    background-image: url('https://www.transparenttextures.com/patterns/arabesque.png');
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.chatbot-input {
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+    padding: 15px;
+    background: white;
+    display: flex;
+    gap: 10px;
+}
+
+.chatbot-input input {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.95rem;
+}
+
+.chatbot-input button {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: background 0.3s;
+}
+
+.chatbot-input button:hover {
+    background: var(--primary-hover);
+}
+
+.chat-message {
+    padding: 12px 16px;
+    border-radius: 16px;
+    max-width: 85%;
+    line-height: 1.5;
+    font-size: 0.95rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    animation: bubbleIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes bubbleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.8) translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.bot-message {
+    background: white;
+    color: var(--text-body);
+    border-bottom-left-radius: 4px;
+    align-self: flex-start;
+    border-left: 3px solid var(--gold);
+}
+
+.user-message {
+    background: var(--secondary-color);
+    color: white;
+    border-bottom-right-radius: 4px;
+    align-self: flex-end;
+}
+
+
+/* Vendor Marketplace & Menu System */
+.vendor-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+.vendor-card {
+    background: white;
+    border-radius: 60px 60px 15px 15px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    transition: all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+    cursor: pointer;
+    position: relative;
+    border-bottom: 5px solid var(--maroon);
+}
+
+.vendor-card:hover {
+    transform: translateY(-12px) scale(1.02);
+    box-shadow: 0 25px 50px rgba(128, 0, 0, 0.12);
+    border-color: var(--gold);
+}
+
+.vendor-image {
+    height: 200px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    background-color: #f1f2f6;
+    border-bottom: 2px solid var(--gold);
+    clip-path: ellipse(120% 100% at 50% 0%);
+}
+
+.vendor-info {
+    padding: 20px;
+}
+
+.vendor-name {
+    font-size: 1.25rem;
+    color: var(--text-dark);
+    margin-bottom: 5px;
+    font-weight: 700;
+}
+
+.vendor-tagline {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 15px;
+    font-style: italic;
+}
+
+.vendor-stats {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: var(--secondary-color);
+    font-weight: 600;
+}
+
+/* Menu Modal/Panel Styles */
+.menu-panel {
+    display: none;
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 100%;
+    max-width: 500px;
+    height: 100%;
+    background: white;
+    z-index: 1100;
+    box-shadow: -10px 0 30px rgba(0, 0, 0, 0.1);
+    padding: 40px;
+    overflow-y: auto;
+    border-left: 5px solid var(--gold);
+}
+
+.menu-panel.active {
+    display: block;
+    animation: slideInRight 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+    }
+
+    to {
+        transform: translateX(0);
+    }
+}
+
+.menu-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1050;
+    backdrop-filter: blur(3px);
+}
+
+.menu-overlay.active {
+    display: block;
+}
+
+.menu-category-header {
+    background: var(--bg-color);
+    padding: 10px 15px;
+    border-radius: 6px;
+    margin: 25px 0 15px;
+    color: var(--text-dark);
+    border-left: 4px solid var(--gold);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+}
+
+.menu-dish {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+    padding: 15px;
+    border-radius: 20px 20px 8px 8px;
+    background: rgba(255, 248, 231, 0.5);
+    border: 1px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.menu-dish:hover {
+    background: white;
+    border-color: var(--gold);
+    box-shadow: 0 5px 15px rgba(212, 175, 55, 0.1);
+    transform: translateX(5px);
+}
+
+.dish-img {
+    width: 90px;
+    height: 90px;
+    border-radius: 30px 30px 8px 8px;
+    background-size: cover;
+    background-position: center;
+    flex-shrink: 0;
+    background-color: #eee;
+    border: 2px solid var(--gold);
+}
+
+.dish-content {
+    flex: 1;
+}
+
+.dish-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 5px;
+}
+
+.dish-name {
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+/* Footer Rewritten - Ceremonial & Premium */
+.footer {
+    background-color: var(--text-dark);
+    color: var(--text-light);
+    padding: 80px 0 40px;
+    margin-top: auto;
+    border-top: 5px solid var(--gold);
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(rgba(128, 0, 0, 0.95), rgba(128, 0, 0, 0.95)),
+        url('https://www.transparenttextures.com/patterns/arabesque.png');
+}
+
+.footer::before {
+    content: '';
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 300px;
+    height: 150px;
+    background-image: url('https://www.transparenttextures.com/patterns/mandala.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    opacity: 0.1;
+    pointer-events: none;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    text-align: center;
+}
+
+.footer-logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.footer-logo h3 {
+    font-size: 2.5rem;
+    color: var(--gold);
+    letter-spacing: 3px;
+    margin: 0;
+}
+
+.gold-om {
+    font-size: 2.5rem;
+    color: var(--gold);
+    text-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+}
+
+.footer-tagline {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-style: italic;
+    color: #fff;
+    margin-bottom: 40px;
+    opacity: 0.95;
+    letter-spacing: 1px;
+}
+
+.mandala-divider {
+    height: 2px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    width: 60%;
+    margin: 0 auto 50px;
+    position: relative;
+}
+
+.mandala-divider::after {
+    content: '🪷';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #800000;
+    padding: 0 20px;
+    color: var(--gold);
+    font-size: 1.5rem;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 50px;
+    margin-bottom: 60px;
+    text-align: left;
+}
+
+.footer-section h4 {
+    color: var(--gold);
+    font-size: 1.3rem;
+    margin-bottom: 25px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    position: relative;
+    display: inline-block;
+}
+
+.footer-section h4::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 40px;
+    height: 2px;
+    background: var(--gold);
+}
+
+.footer-section p {
+    line-height: 2;
+    opacity: 0.85;
+}
+
+.footer-section a {
+    display: block;
+    color: #fff;
+    text-decoration: none;
+    margin-bottom: 15px;
+    transition: all 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+    opacity: 0.8;
+}
+
+.footer-section a:hover {
+    color: var(--gold);
+    opacity: 1;
+    transform: translateX(12px);
+}
+
+.social-icons {
+    display: flex;
+    gap: 25px;
+    margin-top: 15px;
+}
+
+.social-icons a {
+    width: 50px;
+    height: 50px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    margin-bottom: 0;
+    opacity: 1;
+}
+
+.social-icons a:hover {
+    background: var(--gold);
+    color: var(--text-dark);
+    transform: translateY(-8px) rotate(360deg);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+    border-color: var(--gold);
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(212, 175, 55, 0.15);
+    padding-top: 40px;
+    font-size: 0.9rem;
+    opacity: 0.7;
+    letter-spacing: 0.5px;
+}
+
+.dish-price {
+    color: var(--secondary-color);
+    font-weight: 700;
+}
+
+.dish-desc {
+    font-size: 0.85rem;
+    color: #666;
+    line-height: 1.4;
+    margin-bottom: 8px;
+}
+
+.chef-special-badge {
+    display: inline-block;
+    background: var(--primary-color);
+    color: white;
+    font-size: 0.7rem;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-left: 8px;
+    vertical-align: middle;
+}
+
+.dish-customization {
+    margin-top: 5px;
+    font-size: 0.8rem;
+    display: flex;
+    gap: 10px;
+}
+
+.dish-customization select {
+    padding: 4px;
+    border-radius: 4px;
+    border: 1px solid #ddd;
+    font-size: 0.75rem;
+}
+
+.btn-add {
+    margin-top: 10px;
+    padding: 6px 15px;
+    font-size: 0.85rem;
+    background: var(--secondary-color);
+    color: white;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-add:hover {
+    background: #004d5d;
+}
+
+.close-menu {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    cursor: pointer;
+    font-size: 1.5rem;
+    color: var(--text-dark);
+}

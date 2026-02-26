@@ -1,0 +1,257 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<div class="dashboard-header animate-on-load">
+    <h1 style="font-family: 'Playfair Display', serif; color: var(--text-dark);">Parampara Marketplace</h1>
+    <p style="color: #666;">Choose a Master of Flavors to grace your next celebration with authentic Indian heritage.</p>
+</div>
+
+<!-- Vendor Marketplace Grid -->
+<div class="vendor-grid animate-on-load" style="animation-delay: 0.1s;">
+    {% for vendor in form.fields.caterer.queryset %}
+    <div class="vendor-card" style="position: relative; overflow: hidden;" onclick="openMenu('{{ vendor.business_name }}', '₹{{ vendor.price_per_plate }}', '{{ vendor.rating }}')">
+        <div class="mandala-decoration" style="opacity: 0.1;"></div>
+        <div class="vendor-image" style="background-image: url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60')">
+            <span class="chef-special-badge" style="position: absolute; top: 10px; right: 10px;">{{ vendor.rating }} ⭐</span>
+        </div>
+        <div class="vendor-info">
+            <div class="vendor-name">{{ vendor.business_name }}</div>
+            <div class="vendor-tagline">"Preserving traditional recipes, served with royal grace."</div>
+            <div class="vendor-stats">
+                <span>Starts at {{ vendor.price_per_plate }}/plate</span>
+                <span>{{ vendor.city }}</span>
+            </div>
+            <button class="btn btn-primary btn-add" style="width: 100%; margin-top: 15px;">View Full Menu</button>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<!-- Interactive Menu Side Panel -->
+<div class="menu-overlay" id="menuOverlay" onclick="closeMenu()"></div>
+<div class="menu-panel" id="menuPanel">
+    <span class="close-menu" onclick="closeMenu()">×</span>
+    <h2 id="menuVendorName" style="color: var(--text-dark); margin-bottom: 5px;"><i class="fa-solid fa-utensils" style="margin-right: 12px; color: var(--gold);"></i>Vendor Name</h2>
+    <p id="menuVendorPricing" style="color: var(--secondary-color); font-weight: 700; margin-bottom: 20px;">₹500 / Plate</p>
+    
+    <div class="menu-category-header">Starters</div>
+    <div class="menu-dish">
+        <div class="dish-img" style="background-image: url('https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80')"></div>
+        <div class="dish-content">
+            <div class="dish-header">
+                <span class="dish-name">Paneer Tikka Masala <span class="chef-special-badge">Special</span></span>
+                <span class="dish-price">Inc.</span>
+            </div>
+            <div class="dish-desc">Char-grilled cottage cheese in a rich saffron marinade.</div>
+            <div class="dish-customization">
+                <select><option>Mild</option><option selected>Spicy</option><option>Extra Hot</option></select>
+                <select><option>Small Plate</option><option selected>Standard</option></select>
+            </div>
+            <button class="btn-add" onclick="addToCart('Paneer Tikka')">Select Dish</button>
+        </div>
+    </div>
+
+    <div class="menu-dish">
+        <div class="dish-img" style="background-image: url('https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80')"></div>
+        <div class="dish-content">
+            <div class="dish-header"><span class="dish-name">Hara Bhara Kebab</span><span class="dish-price">Inc.</span></div>
+            <div class="dish-desc">Delicate spinach and green pea patties with traditional herbs.</div>
+            <button class="btn-add" onclick="addToCart('Hara Bhara Kebab')">Select Dish</button>
+        </div>
+    </div>
+
+    <div class="menu-category-header">Main Course</div>
+    <div class="menu-dish">
+        <div class="dish-img" style="background-image: url('https://images.unsplash.com/photo-1546833999-b9f581a1996d?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80')"></div>
+        <div class="dish-content">
+            <div class="dish-header"><span class="dish-name">Dal Makhani</span><span class="dish-price">Chef Choice</span></div>
+            <div class="dish-desc">Black lentils slow-cooked for 24 hours with butter and cream.</div>
+            <button class="btn-add" onclick="addToCart('Dal Makhani')">Select Dish</button>
+        </div>
+    </div>
+
+    <div class="menu-category-header">Desserts</div>
+    <div class="menu-dish">
+        <div class="dish-img" style="background-image: url('https://images.unsplash.com/photo-1589113103503-496a9dca45d2?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80')"></div>
+        <div class="dish-content">
+            <div class="dish-header"><span class="dish-name">Shahi Gulab Jamun</span><span class="dish-price">Premium</span></div>
+            <div class="dish-desc">Golden dumplings in saffron-infused sugar syrup.</div>
+            <button class="btn-add" onclick="addToCart('Gulab Jamun')">Select Dish</button>
+        </div>
+    </div>
+
+    <button class="btn btn-primary" style="width: 100%; margin-top: 30px; padding: 15px;" onclick="proceedToBooking()">Finalize Selection & Book</button>
+</div>
+
+<div class="dashboard-grid animate-on-load" id="bookingFormSection" style="margin-top: 50px; opacity: 0.5; pointer-events: none; transition: all 0.5s;">
+    <div class="sidebar">
+        <div class="card" style="border-top-color: var(--primary-color); position: relative; overflow: hidden;">
+            <div class="mandala-decoration" style="opacity: 0.1;"></div>
+            <h2 style="color: var(--primary-color);"><i class="fa-solid fa-calendar-day" style="margin-right: 12px;"></i>Reservation Details</h2>
+            <form method="post" id="customer-order-form">
+                {% csrf_token %}
+                {% for field in form %}
+                <div class="form-group">
+                    <label style="font-weight: 700; color: var(--text-dark);">{{ field.label }}</label>
+                    {{ field }}
+                </div>
+                {% endfor %}
+                <button type="button" class="btn btn-primary" style="width: 100%;" onclick="submitBooking(this)">Confirm Order</button>
+            </form>
+        </div>
+    </div>
+    <div class="main-panel">
+        <div class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h2 style="margin:0; border:none; padding:0; font-family: 'Playfair Display', serif;">Utsav History</h2>
+                <form method="get" style="display: flex; gap: 10px;">
+                    <select name="status" style="padding: 8px; border-radius: 4px; border: 1px solid #ccc; font-family: inherit;">
+                        <option value="">All Statuses</option>
+                        <option value="Pending" {% if request.GET.status == 'Pending' %}selected{% endif %}>Pending</option>
+                        <option value="Confirmed" {% if request.GET.status == 'Confirmed' %}selected{% endif %}>Confirmed</option>
+                        <option value="Completed" {% if request.GET.status == 'Completed' %}selected{% endif %}>Completed</option>
+                        <option value="Cancelled" {% if request.GET.status == 'Cancelled' %}selected{% endif %}>Cancelled</option>
+                    </select>
+                    <button type="submit" class="btn btn-outline" style="border-color: var(--primary-color); color: var(--primary-color); padding: 8px 15px;">Filter</button>
+                </form>
+            </div>
+            {% if orders %}
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Order #</th>
+                            <th>Caterer</th>
+                            <th>Date</th>
+                            <th>Guests</th>
+                            <th>Total Price</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for order in orders %}
+                        <tr>
+                            <td style="font-weight: 700; color: var(--secondary-color);">#{{ order.id }}</td>
+                            <td>{{ order.caterer.business_name }}</td>
+                            <td>{{ order.event_date|date:"M d, Y" }}</td>
+                            <td>{{ order.number_of_guests }}</td>
+                            <td style="font-weight: 700; color: var(--text-dark);">₹{{ order.total_price|default:"TBD" }}</td>
+                            <td><span class="status-badge status-{{ order.status }}">{{ order.status }}</span></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <p style="text-align: center; color: #7f8c8d; padding: 20px; font-style: italic;">Your journey of flavors awaits. Invite tradition to your table today.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<script>
+    let selectedVendor = "";
+
+    function openMenu(name, price, rating) {
+        selectedVendor = name;
+        document.getElementById('menuVendorName').innerText = name;
+        document.getElementById('menuVendorPricing').innerText = price + " / Plate";
+        document.getElementById('menuPanel').classList.add('active');
+        document.getElementById('menuOverlay').classList.add('active');
+    }
+
+    function closeMenu() {
+        document.getElementById('menuPanel').classList.remove('active');
+        document.getElementById('menuOverlay').classList.remove('active');
+    }
+
+    function addToCart(item) {
+        alert("✨ " + item + " added to your Parampara selection!");
+    }
+
+    function proceedToBooking() {
+        closeMenu();
+        const bookingSection = document.getElementById('bookingFormSection');
+        bookingSection.style.opacity = "1";
+        bookingSection.style.pointerEvents = "all";
+        
+        // Auto-select the caterer in the Django form
+        const catererSelect = document.querySelector('select[name="caterer"]');
+        if (catererSelect) {
+            for (let i = 0; i < catererSelect.options.length; i++) {
+                if (catererSelect.options[i].text.includes(selectedVendor)) {
+                    catererSelect.selectedIndex = i;
+                    break;
+                }
+            }
+        }
+        
+        window.scrollTo({
+            top: bookingSection.offsetTop - 100,
+            behavior: 'smooth'
+        });
+    }
+
+    function submitBooking(btn) {
+        btn.innerHTML = "Processing Divine Flavors...";
+        btn.disabled = true;
+        setTimeout(() => {
+            document.getElementById('customer-order-form').submit();
+        }, 1000);
+    }
+</script>
+
+<script>
+function simulateCartLoading(btn) {
+    btn.style.display = 'none';
+    document.getElementById('booking-spinner').style.display = 'block';
+    
+    // Simulate complex backend encrypting/pricing calculation before submitting normal form
+    setTimeout(() => {
+        document.getElementById('customer-order-form').submit();
+    }, 1200);
+}
+</script>
+
+<style>
+    .vendor-menu-section {
+        background: linear-gradient(to right, #ffffff, #fdfbf9);
+        padding: 35px;
+    }
+    .menu-category h4 {
+        color: var(--primary-color);
+        border-bottom: 2px solid var(--gold);
+        padding-bottom: 5px;
+        margin-bottom: 15px;
+        font-size: 1.2rem;
+    }
+    .menu-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 12px 15px;
+        background: #fff;
+        border: 1px solid #eee;
+        border-radius: 8px;
+        margin-bottom: 10px;
+        transition: transform 0.2s, box-shadow 0.2s;
+        cursor: pointer;
+    }
+    .menu-item:hover {
+        transform: translateX(5px);
+        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        border-color: var(--gold);
+    }
+    .item-name {
+        font-weight: 500;
+        color: var(--text-dark);
+    }
+    .item-tag {
+        font-size: 0.75rem;
+        background: var(--primary-color);
+        color: white;
+        padding: 3px 8px;
+        border-radius: 12px;
+        font-weight: bold;
+    }
+</style>
+{% endblock %}

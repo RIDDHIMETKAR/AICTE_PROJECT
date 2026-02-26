@@ -1,0 +1,94 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+    .auth-container {
+        max-width: 600px;
+        margin: 40px auto;
+        padding: 40px;
+        background: var(--card-bg);
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        border-top: 5px solid var(--primary-color);
+    }
+    .auth-container h2 {
+        text-align: center;
+        color: var(--primary-color);
+        margin-bottom: 5px;
+        border-bottom: none;
+    }
+    .auth-subtitle {
+        text-align: center;
+        color: #7f8c8d;
+        margin-bottom: 30px;
+    }
+    .form-group label {
+        font-weight: 600;
+        color: var(--text-dark);
+        margin-bottom: 8px;
+    }
+    .form-group input, .form-group textarea, .form-group select {
+        background: #fdfdfd;
+        border: 1px solid #e1e8ed;
+        border-radius: 6px;
+        padding: 12px;
+        transition: border-color 0.3s ease;
+        width: 100%;
+    }
+    .form-group input:focus, .form-group textarea:focus {
+        border-color: var(--primary-color);
+        outline: none;
+    }
+    .btn-submit {
+        background: var(--primary-color);
+        color: white;
+        padding: 14px;
+        width: 100%;
+        border-radius: 6px;
+        font-size: 1.1rem;
+        font-weight: bold;
+        border: none;
+        cursor: pointer;
+        transition: transform 0.2s, background 0.3s;
+        margin-top: 20px;
+    }
+    .btn-submit:hover {
+        background: #e67e22;
+        transform: translateY(-2px);
+    }
+    .login-link {
+        display: block;
+        text-align: center;
+        margin-top: 20px;
+        color: var(--primary-color);
+        text-decoration: none;
+        font-weight: 500;
+    }
+    .login-link:hover { text-decoration: underline; }
+    .help-text { font-size: 0.85em; color: #95a5a6; }
+</style>
+
+<div class="auth-container">
+    <h2>Become a Utsav Vendor 👨‍🍳</h2>
+    <p class="auth-subtitle">Join thousands of caterers expanding their reach.</p>
+    
+    <form method="post">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+            {% for field in form %}
+            <div class="form-group" {% if forloop.counter > 6 %}style="grid-column: 1 / -1;"{% endif %}>
+                <label>{{ field.label }}</label>
+                {{ field }}
+                <p style="color: #e74c3c; font-size: 0.85em;">{{ field.errors }}</p>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <button type="submit" class="btn-submit">Register Business</button>
+    </form>
+    <a href="{% url 'login' %}" class="login-link">Already a vendor? Log in here.</a>
+</div>
+{% endblock %}

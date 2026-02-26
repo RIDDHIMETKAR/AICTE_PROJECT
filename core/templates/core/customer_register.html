@@ -1,0 +1,93 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+    .auth-container {
+        max-width: 450px;
+        margin: 60px auto;
+        padding: 40px;
+        background: var(--card-bg);
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        border-top: 5px solid var(--status-confirmed);
+    }
+    .auth-container h2 {
+        text-align: center;
+        color: var(--status-confirmed);
+        margin-bottom: 5px;
+        border-bottom: none;
+    }
+    .auth-subtitle {
+        text-align: center;
+        color: #7f8c8d;
+        margin-bottom: 30px;
+    }
+    .form-group label {
+        font-weight: 600;
+        color: var(--text-dark);
+        margin-bottom: 8px;
+    }
+    .form-group input {
+        background: #fdfdfd;
+        border: 1px solid #e1e8ed;
+        border-radius: 6px;
+        padding: 12px;
+        transition: border-color 0.3s ease;
+        width: 100%;
+        margin-bottom: 15px;
+    }
+    .form-group input:focus {
+        border-color: var(--status-confirmed);
+        outline: none;
+    }
+    .btn-submit {
+        background: var(--status-confirmed);
+        color: white;
+        padding: 14px;
+        width: 100%;
+        border-radius: 6px;
+        font-size: 1.1rem;
+        font-weight: bold;
+        border: none;
+        cursor: pointer;
+        transition: transform 0.2s, background 0.3s;
+        margin-top: 10px;
+    }
+    .btn-submit:hover {
+        background: #2980b9;
+        transform: translateY(-2px);
+    }
+    .login-link {
+        display: block;
+        text-align: center;
+        margin-top: 20px;
+        color: var(--status-confirmed);
+        text-decoration: none;
+        font-weight: 500;
+    }
+    .login-link:hover { text-decoration: underline; }
+    .help-text { font-size: 0.8em; color: #95a5a6; }
+</style>
+
+<div class="auth-container">
+    <h2>Book Utsav Catering 🎉</h2>
+    <p class="auth-subtitle">Create an account to hire top local caterers.</p>
+    
+    <form method="post">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        
+        {% for field in form %}
+        <div class="form-group">
+            <label>{{ field.label }}</label>
+            {{ field }}
+            <p style="color: #e74c3c; font-size: 0.85em;">{{ field.errors }}</p>
+        </div>
+        {% endfor %}
+        
+        <button type="submit" class="btn-submit">Create Customer Account</button>
+    </form>
+    <a href="{% url 'login' %}" class="login-link">Already a customer? Log in here.</a>
+</div>
+{% endblock %}

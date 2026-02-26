@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RasoiCater Platform</title>
+    {% load static %}
+    <link href="https://fonts.googleapis.com/css2?family=Hind:wght@300;400;500;600&family=Mukta:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'core/css/style.css' %}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="{% url 'landing' %}" class="logo">RasoiCater</a>
+            <div class="nav-links">
+                {% if user.is_authenticated %}
+                    <span class="welcome-text">Namaste, {{ user.username }}!</span>
+                    {% if user.role == 'Admin' %}
+                        <a href="/admin/">Django Admin</a>
+                        <a href="{% url 'admin_dashboard' %}">Dashboard</a>
+                    {% elif user.role == 'Vendor' %}
+                        <a href="{% url 'vendor_dashboard' %}">Dashboard</a>
+                    {% else %}
+                        <a href="{% url 'customer_dashboard' %}">Dashboard</a>
+                    {% endif %}
+                    <a href="{% url 'logout' %}" class="btn btn-outline">Logout</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    {% if messages %}
+    <div class="messages-container">
+        {% for message in messages %}
+        <div class="alert alert-{% if message.tags == 'error' %}error{% else %}{{ message.tags }}{% endif %}">
+            <span>{{ message }}</span>
+            <span style="cursor:pointer;" onclick="this.parentElement.style.display='none';">✖</span>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Floating AI Chatbot Assistant -->
+    <div id="ai-chatbot">
+        <div class="chat-toggle-btn" onclick="toggleChat()"><i class="fa-solid fa-comment-dots" style="color: white;"></i></div>
+        <div class="chatbot-header" onclick="toggleChat()">
+            <span class="chatbot-header-text">Rasoi Assist</span>
+            <span id="chat-toggle-icon">▼</span>
+        </div>
+        <div class="chatbot-body" id="chatbot-body">
+            <div class="chat-message bot-message">
+                Namaste! I am your RasoiCater AI Assistant. Rooted in tradition, served with love—how can I help you curate the perfect menu for your family today?
+            </div>
+        </div>
+        <div class="chatbot-input">
+            <input type="text" placeholder="Ask about orders, menus..." onkeypress="handleChat(event)">
+            <button onclick="sendChat()">Send</button>
+        </div>
+    </div>
+
+    <script>
+        function toggleChat() {
+            const bot = document.getElementById('ai-chatbot');
+            bot.classList.toggle('active');
+        }
+
+        function handleChat(e) {
+            if (e.key === 'Enter') sendChat();
+        }
+
+        function sendChat() {
+            const input = document.querySelector('.chatbot-input input');
+            const text = input.value.trim();
+            if (!text) return;
+
+            const body = document.getElementById('chatbot-body');
+            
+            // Add user message
+            body.innerHTML += `<div class="chat-message user-message">${text}</div>`;
+            input.value = '';
+            
+            // Scroll to bottom
+            body.scrollTop = body.scrollHeight;
+
+            // Fake AI Response with delay
+            setTimeout(() => {
+                const responses = [
+                    "To place an order, browse our Parampara Marketplace on your dashboard and select a Master Chef!",
+                    "Our vendors specialize in regional Indian delicacies from across the country. 🍛",
+                    "You can track your order status (Pending, Confirmed, etc.) directly in your Utsav History table.",
+                    "Pricing is usually calculated per plate, but some vendors offer customized packages for large events."
+                ];
+                const reply = responses[Math.floor(Math.random() * responses.length)];
+                body.innerHTML += `<div class="chat-message bot-message">${reply}</div>`;
+                body.scrollTop = body.scrollHeight;
+            }, 800);
+        }
+    </script>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-logo">
+                <h3>RasoiCater</h3>
+            </div>
+            <p class="footer-tagline">"Rooted in tradition, served with love."</p>
+            <div class="mandala-divider"></div>
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Namaste</h4>
+                    <p>Savoring the timeless heritage of Indian cuisine, one celebration at a time.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Explore</h4>
+                    <a href="{% url 'landing' %}">Marketplace</a>
+                    <a href="#">Our Heritage</a>
+                    <a href="#">Join the Rasoi</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Connect</h4>
+                    <div class="social-icons">
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 RasoiCater. Savor the essence of authentic Indian hospitality.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

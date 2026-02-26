@@ -1,0 +1,53 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<style>
+    .login-wrapper {
+        max-width: 450px; 
+        margin: 60px auto;
+    }
+    .login-card {
+        text-align: center;
+        border-top: 5px solid {% if is_admin %}var(--text-dark){% else %}var(--primary-color){% endif %};
+    }
+    .login-btn-custom {
+        width: 100%; 
+        margin-top: 20px; 
+        font-size: 1.1rem;
+        background-color: {% if is_admin %}var(--text-dark){% else %}var(--primary-color){% endif %};
+        color: white;
+    }
+</style>
+
+<div class="login-wrapper">
+    <div class="card login-card">
+        <h2 style="color: {% if is_admin %}var(--text-dark){% else %}var(--primary-color){% endif %};">
+            {% if title %}{{ title }}{% else %}Login to Utsav{% endif %}
+        </h2>
+        <p style="color: #666; margin-bottom: 25px;">Enter your credentials to continue.</p>
+        <form method="post" style="text-align: left;">
+            {% csrf_token %}
+            
+            {% if form.non_field_errors %}
+                <div style="color:red; margin-bottom: 15px;">{{ form.non_field_errors }}</div>
+            {% endif %}
+
+            {% for field in form %}
+            <div class="form-group">
+                <label>{{ field.label }}</label>
+                {{ field }}
+                {% if field.errors %}
+                    <p style="color: red; font-size: 0.85em; margin-top: 5px;">{{ field.errors.0 }}</p>
+                {% endif %}
+            </div>
+            {% endfor %}
+            <button type="submit" class="btn login-btn-custom">{% if is_admin %}Access Admin Portal{% else %}Secure Login{% endif %}</button>
+            {% if not is_admin %}
+                <div style="text-align:center; margin-top: 20px;">
+                    <a href="{% url 'customer_register' %}" style="color: var(--status-confirmed); text-decoration:none; font-size:0.9rem;">Need an account? Register as Customer</a>
+                </div>
+            {% endif %}
+        </form>
+    </div>
+</div>
+{% endblock %}
